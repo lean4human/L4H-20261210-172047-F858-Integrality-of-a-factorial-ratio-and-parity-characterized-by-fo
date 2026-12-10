@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)=\\frac{(15n)!(2n)!}{(10n)!(6n)!n!}$. Let $S(n)$ be the set of positions of the one-bits in the binary expansion of $n$, so $n=\\sum_{i\\in S(n)}2^i$. Call $S(n)$ four-separated if $i<j$ in $S(n)$ implies $j-i\\ge4$ (the empty set counts). Claim: for every integer $n\\ge0$, $a(n)$ is a positive integer, and $a(n)$ is odd if and only if $S(n)$ is four-separated.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- a(n) = (15n)!(2n)!/((10n)!(6n)!n!), eq. (eq:a), as an exact rational number\nnoncomputable def balaA (n : ℕ) : ℚ :=\n  ((Nat.factorial (15 * n) : ℚ) * (Nat.factorial (2 * n) : ℚ)) /\n    ((Nat.factorial (10 * n) : ℚ) * (Nat.factorial (6 * n) : ℚ) * (Nat.factorial n : ℚ))\n\n-- S(n) is four-separated: occupied binary positions i < j satisfy j - i ≥ 4\n-- (the empty support is four-separated)\ndef fourSeparated (n : ℕ) : Prop :=\n  ∀ i j : ℕ, i < j → n.testBit i = true → n.testBit j = true → i + 4 ≤ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ m : ℕ, 0 < m ∧ (m : ℚ) = balaA n ∧ (Odd m ↔ fourSeparated n)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30f2ebe89d09d5ea0bd3f5e7aed8967a15b966bf",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses Legendre's formula to write $v_p(a(n))=\\sum_k F(n/p^k)$ with the periodic step function $F(x)=\\lfloor15x\\rfloor+\\lfloor2x\\rfloor-\\lfloor10x\\rfloor-\\lfloor6x\\rfloor-\\lfloor x\\rfloor$. A table on cells of length $1/30$ shows $F\\in\\{0,1\\}$, which gives integrality and positivity. For $p=2$ the sum over $k$ is analysed through the binary digits of $n$, with a tail estimate for four-separated sums, which gives the parity criterion.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The statement is a conjecture of Peter Bala in OEIS A295462 (23 August 2026). Integrality of $a(n)$ was already known (Bober 2009, Table 2 row 32; Soundararajan 2019).",
+      "motivation": "The sequence is OEIS A295462, and its odd terms are conjectured to occur exactly at the indices listed in A048718. Proving this gives a clean arithmetic description of the 2-adic behaviour of a ratio of factorials.",
+      "statement": "Let $a(n)=\\frac{(15n)!(2n)!}{(10n)!(6n)!n!}$. Let $S(n)$ be the set of positions of the one-bits in the binary expansion of $n$, so $n=\\sum_{i\\in S(n)}2^i$. Call $S(n)$ four-separated if $i<j$ in $S(n)$ implies $j-i\\ge4$ (the empty set counts). Claim: for every integer $n\\ge0$, $a(n)$ is a positive integer, and $a(n)$ is odd if and only if $S(n)$ is four-separated.",
+      "title": "Integrality of a factorial ratio and parity characterized by four-separated binary support"
+    },
+    "zh": {
+      "contribution": "证明利用 Legendre 公式把 $v_p(a(n))$ 写成 $\\sum_k F(n/p^k)$,其中 $F(x)=\\lfloor15x\\rfloor+\\lfloor2x\\rfloor-\\lfloor10x\\rfloor-\\lfloor6x\\rfloor-\\lfloor x\\rfloor$ 是周期阶梯函数。在长度为 $1/30$ 的区间上列表验证 $F\\in\\{0,1\\}$,由此得到整性与正性。对 $p=2$,通过 $n$ 的二进制数位分析该求和,并借助四分隔和的尾部估计得到奇偶判据。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。该命题是 Peter Bala 在 OEIS A295462 中提出的猜想(2026 年 8 月 23 日)。$a(n)$ 的整性此前已知(Bober 2009,表 2 第 32 行;Soundararajan 2019)。",
+      "motivation": "该数列为 OEIS A295462,其奇数项被猜想恰好出现在 A048718 所列的下标处。证明该命题给出了这个阶乘比值 2-进行为的清晰算术刻画。",
+      "statement": "设 $a(n)=\\frac{(15n)!(2n)!}{(10n)!(6n)!n!}$。设 $S(n)$ 为 $n$ 的二进制展开中取值为 1 的数位集合,即 $n=\\sum_{i\\in S(n)}2^i$。若 $i<j$ 属于 $S(n)$ 时总有 $j-i\\ge4$,则称 $S(n)$ 是四分隔的(空集视为四分隔)。命题:对每个整数 $n\\ge0$,$a(n)$ 是正整数,并且 $a(n)$ 为奇数当且仅当 $S(n)$ 是四分隔的。",
+      "title": "一个阶乘比的整数性及由四分隔二进制支撑刻画的奇偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-172047-F858-Integrality-of-a-factorial-ratio-and-parity-characterized-by-fo",
+  "review_scope": {
+    "boundary_cases": "$n=0$: $a(0)=1$ is odd and the empty support is four-separated. $n=1$: $a(1)=15!2!/(10!6!1!)=1001$, odd, and $S(1)=\\{0\\}$ is four-separated. The equivalence also covers n with bits at distance at most three (e.g. n=3,5,9), where a(n) is even.",
+    "correspondence": {
+      "conclusion": "$a(n)$ is a positive integer, and $a(n)\\equiv1\\pmod 2$ iff $S(n)$ is four-separated.",
+      "correspondence": "balaA is the exact rational quotient (15n)!(2n)!/((10n)!(6n)!n!) of eq. (eq:a), and the statement `∀ n, ∃ m : ℕ, 0 < m ∧ (m : ℚ) = balaA n ∧ (Odd m ↔ fourSeparated n)` encodes both 'a(n) is a positive integer' and the parity equivalence of Theorem 1. fourSeparated (`i < j → testBit i → testBit j → i + 4 ≤ j`) is exactly the source definition 'i<j in S(n) implies j-i≥4', avoids truncated subtraction, and holds vacuously for n=0 (empty support) as the source stipulates. No hypotheses were added or dropped; both sides of the equivalence occur (n=1 gives 1001, odd; n=3 gives an even value). The main_result role is right, and the fields and quotes are accurate.",
+      "definitions": "$a(n)=\\frac{(15n)!(2n)!}{(10n)!(6n)!n!}$. $S(n)$ is the binary support of $n$, i.e. $n=\\sum_{i\\in S(n)}2^i$. $S(n)$ is four-separated if $i<j$ in $S(n)$ implies $j-i\\geq4$; the empty support is four-separated.",
+      "hypotheses": "None beyond $n\\ge0$.",
+      "reviewer": "site-review-mGiqk2qjn9TMSeGq5QAVwv4JHnAJJ0OcLOCSVPOKpus",
+      "scope": "Original curated target direct-c4b6961e7190021185cb497d / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $a(n)=\\frac{(15n)!(2n)!}{(10n)!(6n)!n!}$. Let $S(n)$ be the set of positions of the one-bits in the binary expansion of $n$, so $n=\\sum_{i\\in S(n)}2^i$. Call $S(n)$ four-separated if $i<j$ in $S(n)$ implies $j-i\\ge4$ (the empty set counts). Claim: for every integer $n\\ge0$, $a(n)$ is a positive integer, and $a(n)$ is odd if and only if $S(n)$ is four-separated."
+    },
+    "dependencies": "Legendre's formula; the table of the step function F(x)=[15x]+[2x]-[10x]-[6x]-[x] on cells of length 1/30 (values in {0,1}); the tail estimate for four-separated binary sums (eq. tail). Integrality is also known from Bober's classification (Table 2, row 32).",
+    "domains": "$n$ ranges over nonnegative integers.",
+    "nonvacuity": "No hypotheses; the statement asserts nontrivial content for each n, with both sides of the equivalence occurring (n=0,1,16,17 four-separated; n=3,5,9 not).",
+    "preparer": "site-publication-30f2ebe89d09d5ea0bd3f5e7aed8967a15b966bf",
+    "reviewer": "site-review-mGiqk2qjn9TMSeGq5QAVwv4JHnAJJ0OcLOCSVPOKpus",
+    "source_sha256": "9d5ad4943f498d3740e7fc12a75e44e5a7ee7f7acd9c94e9f6edc31fd4a9cbaa",
+    "target_digest": "3d9f606028d4cd06746ea25e7474036e9b7273c00f5a69652e3815fb2d3ae9aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 48–52, 43–44",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The statement is a conjecture of Peter Bala in OEIS A295462 (23 August 2026). Integrality of $a(n)$ was already known (Bober 2009, Table 2 row 32; Soundararajan 2019).",
+    "revision": "30f2ebe89d09d5ea0bd3f5e7aed8967a15b966bf",
+    "sha256": "9d5ad4943f498d3740e7fc12a75e44e5a7ee7f7acd9c94e9f6edc31fd4a9cbaa"
+  },
+  "source_digest": "9d5ad4943f498d3740e7fc12a75e44e5a7ee7f7acd9c94e9f6edc31fd4a9cbaa",
+  "sources": {
+    "README.md": {
+      "sha256": "9d5ad4943f498d3740e7fc12a75e44e5a7ee7f7acd9c94e9f6edc31fd4a9cbaa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- a(n) = (15n)!(2n)!/((10n)!(6n)!n!), eq. (eq:a), as an exact rational number\nnoncomputable def balaA (n : ℕ) : ℚ :=\n  ((Nat.factorial (15 * n) : ℚ) * (Nat.factorial (2 * n) : ℚ)) /\n    ((Nat.factorial (10 * n) : ℚ) * (Nat.factorial (6 * n) : ℚ) * (Nat.factorial n : ℚ))\n\n-- S(n) is four-separated: occupied binary positions i < j satisfy j - i ≥ 4\n-- (the empty support is four-separated)\ndef fourSeparated (n : ℕ) : Prop :=\n  ∀ i j : ℕ, i < j → n.testBit i = true → n.testBit j = true → i + 4 ≤ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ m : ℕ, 0 < m ∧ (m : ℚ) = balaA n ∧ (Odd m ↔ fourSeparated n)\n",
+    "state": "preparing",
+    "target_digest": "3d9f606028d4cd06746ea25e7474036e9b7273c00f5a69652e3815fb2d3ae9aa"
+  },
+  "target_id": "proposition"
+}
